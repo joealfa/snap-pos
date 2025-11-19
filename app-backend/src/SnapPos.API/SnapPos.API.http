@@ -1,0 +1,401 @@
+@SnapPos.API_HostAddress = http://localhost:5174
+@version = v1
+
+### Variables for testing
+@categoryId = 00000000-0000-0000-0000-000000000000
+@productId = 00000000-0000-0000-0000-000000000000
+@customerId = 00000000-0000-0000-0000-000000000000
+@saleId = 00000000-0000-0000-0000-000000000000
+
+################################################################################
+# Health Endpoints
+################################################################################
+
+### Get API Health Status (v1)
+GET {{SnapPos.API_HostAddress}}/api/{{version}}/health
+Accept: application/json
+
+################################################################################
+# Category Endpoints
+################################################################################
+
+### Get All Categories
+GET {{SnapPos.API_HostAddress}}/api/{{version}}/categories
+Accept: application/json
+
+###
+
+### Get Active Categories Only
+GET {{SnapPos.API_HostAddress}}/api/{{version}}/categories/active
+Accept: application/json
+
+###
+
+### Get Category by ID
+GET {{SnapPos.API_HostAddress}}/api/{{version}}/categories/{{categoryId}}
+Accept: application/json
+
+###
+
+### Create Category
+POST {{SnapPos.API_HostAddress}}/api/{{version}}/categories
+Content-Type: application/json
+
+{
+  "name": "Electronics",
+  "description": "Electronic devices and accessories",
+  "isActive": true
+}
+
+###
+
+### Update Category
+PUT {{SnapPos.API_HostAddress}}/api/{{version}}/categories/{{categoryId}}
+Content-Type: application/json
+
+{
+  "name": "Electronics - Updated",
+  "description": "Updated description",
+  "isActive": true
+}
+
+###
+
+### Delete Category (Soft Delete)
+DELETE {{SnapPos.API_HostAddress}}/api/{{version}}/categories/{{categoryId}}
+
+################################################################################
+# Product Endpoints
+################################################################################
+
+### Get All Products
+GET {{SnapPos.API_HostAddress}}/api/{{version}}/products
+Accept: application/json
+
+###
+
+### Get Product by ID
+GET {{SnapPos.API_HostAddress}}/api/{{version}}/products/{{productId}}
+Accept: application/json
+
+###
+
+### Get Product by SKU
+GET {{SnapPos.API_HostAddress}}/api/{{version}}/products/sku/PROD-001
+Accept: application/json
+
+###
+
+### Get Product by Barcode
+GET {{SnapPos.API_HostAddress}}/api/{{version}}/products/barcode/123456789012
+Accept: application/json
+
+###
+
+### Get Products by Category
+GET {{SnapPos.API_HostAddress}}/api/{{version}}/products/category/{{categoryId}}
+Accept: application/json
+
+###
+
+### Get Low Stock Products
+GET {{SnapPos.API_HostAddress}}/api/{{version}}/products/low-stock
+Accept: application/json
+
+###
+
+### Search Products (by name, SKU, or barcode)
+GET {{SnapPos.API_HostAddress}}/api/{{version}}/products/search?query=laptop
+Accept: application/json
+
+###
+
+### Create Product
+POST {{SnapPos.API_HostAddress}}/api/{{version}}/products
+Content-Type: application/json
+
+{
+  "name": "Wireless Mouse",
+  "description": "Ergonomic wireless mouse with USB receiver",
+  "sku": "MOUSE-001",
+  "barcode": "123456789012",
+  "price": 29.99,
+  "costPrice": 15.00,
+  "stockQuantity": 50,
+  "reorderLevel": 10,
+  "categoryId": "{{categoryId}}",
+  "isActive": true
+}
+
+###
+
+### Update Product
+PUT {{SnapPos.API_HostAddress}}/api/{{version}}/products/{{productId}}
+Content-Type: application/json
+
+{
+  "name": "Wireless Mouse - Updated",
+  "description": "Updated description",
+  "sku": "MOUSE-001",
+  "barcode": "123456789012",
+  "price": 34.99,
+  "costPrice": 15.00,
+  "stockQuantity": 45,
+  "reorderLevel": 10,
+  "categoryId": "{{categoryId}}",
+  "isActive": true
+}
+
+###
+
+### Delete Product (Soft Delete)
+DELETE {{SnapPos.API_HostAddress}}/api/{{version}}/products/{{productId}}
+
+################################################################################
+# Customer Endpoints
+################################################################################
+
+### Get All Customers
+GET {{SnapPos.API_HostAddress}}/api/{{version}}/customers
+Accept: application/json
+
+###
+
+### Get Customer by ID
+GET {{SnapPos.API_HostAddress}}/api/{{version}}/customers/{{customerId}}
+Accept: application/json
+
+###
+
+### Get Customer by Email
+GET {{SnapPos.API_HostAddress}}/api/{{version}}/customers/email/john.doe@example.com
+Accept: application/json
+
+###
+
+### Get Customer by Phone
+GET {{SnapPos.API_HostAddress}}/api/{{version}}/customers/phone/555-1234
+Accept: application/json
+
+###
+
+### Search Customers (by name, email, or phone)
+GET {{SnapPos.API_HostAddress}}/api/{{version}}/customers/search?query=john
+Accept: application/json
+
+###
+
+### Create Customer
+POST {{SnapPos.API_HostAddress}}/api/{{version}}/customers
+Content-Type: application/json
+
+{
+  "firstName": "John",
+  "lastName": "Doe",
+  "email": "john.doe@example.com",
+  "phoneNumber": "555-1234",
+  "address": "123 Main St",
+  "city": "New York",
+  "state": "NY",
+  "zipCode": "10001",
+  "country": "USA"
+}
+
+###
+
+### Update Customer
+PUT {{SnapPos.API_HostAddress}}/api/{{version}}/customers/{{customerId}}
+Content-Type: application/json
+
+{
+  "firstName": "John",
+  "lastName": "Doe",
+  "email": "john.doe.updated@example.com",
+  "phoneNumber": "555-5678",
+  "address": "456 Oak Ave",
+  "city": "New York",
+  "state": "NY",
+  "zipCode": "10002",
+  "country": "USA"
+}
+
+###
+
+### Delete Customer (Soft Delete)
+DELETE {{SnapPos.API_HostAddress}}/api/{{version}}/customers/{{customerId}}
+
+################################################################################
+# Sale Endpoints
+################################################################################
+
+### Get All Sales
+GET {{SnapPos.API_HostAddress}}/api/{{version}}/sales
+Accept: application/json
+
+###
+
+### Get Paged Sales (with pagination)
+GET {{SnapPos.API_HostAddress}}/api/{{version}}/sales/paged?pageNumber=1&pageSize=10
+Accept: application/json
+
+###
+
+### Get Paged Sales - Page 2 with 20 items
+GET {{SnapPos.API_HostAddress}}/api/{{version}}/sales/paged?pageNumber=2&pageSize=20
+Accept: application/json
+
+###
+
+### Get Sale by ID
+GET {{SnapPos.API_HostAddress}}/api/{{version}}/sales/{{saleId}}
+Accept: application/json
+
+###
+
+### Get Sale by Sale Number
+GET {{SnapPos.API_HostAddress}}/api/{{version}}/sales/number/SL-20250103-0001
+Accept: application/json
+
+###
+
+### Get Sales by Customer
+GET {{SnapPos.API_HostAddress}}/api/{{version}}/sales/customer/{{customerId}}
+Accept: application/json
+
+###
+
+### Get Sales by Date Range
+GET {{SnapPos.API_HostAddress}}/api/{{version}}/sales/date-range?startDate=2025-01-01&endDate=2025-12-31
+Accept: application/json
+
+###
+
+### Get Sales by Status (0=Pending, 1=Completed, 2=Cancelled, 3=Refunded)
+GET {{SnapPos.API_HostAddress}}/api/{{version}}/sales/status/1
+Accept: application/json
+
+###
+
+### Create Sale (Cash Payment)
+POST {{SnapPos.API_HostAddress}}/api/{{version}}/sales
+Content-Type: application/json
+
+{
+  "customerId": null,
+  "notes": "Walk-in customer - Cash payment",
+  "items": [
+    {
+      "productId": "{{productId}}",
+      "quantity": 2,
+      "discountAmount": 0
+    }
+  ],
+  "payments": [
+    {
+      "amount": 59.98,
+      "paymentMethod": 0,
+      "transactionReference": null
+    }
+  ]
+}
+
+###
+
+### Create Sale (Credit Card Payment)
+POST {{SnapPos.API_HostAddress}}/api/{{version}}/sales
+Content-Type: application/json
+
+{
+  "customerId": "{{customerId}}",
+  "notes": "Payment Reference: CARD-1234",
+  "items": [
+    {
+      "productId": "{{productId}}",
+      "quantity": 1,
+      "discountAmount": 5.00
+    }
+  ],
+  "payments": [
+    {
+      "amount": 24.99,
+      "paymentMethod": 1,
+      "transactionReference": "CARD-1234"
+    }
+  ]
+}
+
+###
+
+### Create Sale (Mobile Payment)
+POST {{SnapPos.API_HostAddress}}/api/{{version}}/sales
+Content-Type: application/json
+
+{
+  "customerId": null,
+  "notes": "Payment Reference: MOBILE-XYZ123",
+  "items": [
+    {
+      "productId": "{{productId}}",
+      "quantity": 3,
+      "discountAmount": 10.00
+    }
+  ],
+  "payments": [
+    {
+      "amount": 79.97,
+      "paymentMethod": 3,
+      "transactionReference": "MOBILE-XYZ123"
+    }
+  ]
+}
+
+###
+
+### Complete Sale
+POST {{SnapPos.API_HostAddress}}/api/{{version}}/sales/{{saleId}}/complete
+Content-Type: application/json
+
+###
+
+### Cancel Sale
+POST {{SnapPos.API_HostAddress}}/api/{{version}}/sales/{{saleId}}/cancel
+Content-Type: application/json
+
+################################################################################
+# OpenAPI Documentation
+################################################################################
+
+### Get OpenAPI Specification (v1)
+GET {{SnapPos.API_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+### Get OpenAPI Specification (v2)
+GET {{SnapPos.API_HostAddress}}/openapi/v2.json
+Accept: application/json
+
+################################################################################
+# Swagger UI (Development Only)
+################################################################################
+
+### Open Swagger UI in Browser
+# Visit: {{SnapPos.API_HostAddress}}/swagger
+
+################################################################################
+# Payment Method Reference
+################################################################################
+# 0 = Cash
+# 1 = CreditCard
+# 2 = DebitCard
+# 3 = MobilePayment
+# 4 = GiftCard
+# 99 = Other
+
+################################################################################
+# Sale Status Reference
+################################################################################
+# 0 = Pending
+# 1 = Completed
+# 2 = Cancelled
+# 3 = Refunded

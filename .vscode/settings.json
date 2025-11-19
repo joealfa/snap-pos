@@ -1,0 +1,21 @@
+{
+  "explorer.fileNesting.enabled": true,
+  "explorer.fileNesting.patterns": {  // shows *.feature.cs files as nested items
+    "*.feature": "${capture}.feature.cs"
+  },
+  "files.exclude": { // excludes compilation result
+    "**/obj/": true,
+    "**/bin/": true,
+  },
+  // Limit glue to step definition files for performance & precise navigation
+  "cucumber.glue": [
+    "app-backend/tests/SnapPos.API.Tests/Steps/**/*.cs"
+  ],
+  // Feature file locations (BDD specs)
+  "cucumber.features": [
+    "app-backend/tests/SnapPos.API.Tests/Features/**/*.feature"
+  ],
+  // Optional: enable step autocomplete & verbose tracing for troubleshooting navigation
+  "cucumber.autocomplete.steps": true,
+  "cucumber.trace.server": "verbose" // set to "verbose" if you need to debug navigation issues
+}

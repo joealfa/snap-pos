@@ -1,0 +1,23 @@
+{
+  "version": "1.0.0",
+  "clients": {
+    "ApiClientV1": {
+      "descriptionLocation": "openapi-v1.json",
+      "language": "typescript",
+      "outputPath": "./src/api/v1",
+      "clientClassName": "ApiClientV1",
+      "structuredMimeTypes": ["application/json"],
+      "usesBackingStore": false,
+      "includeAdditionalData": true
+    },
+    "ApiClientV2": {
+      "descriptionLocation": "openapi-v2.json",
+      "language": "typescript",
+      "outputPath": "./src/api/v2",
+      "clientClassName": "ApiClientV2",
+      "structuredMimeTypes": ["application/json"],
+      "usesBackingStore": false,
+      "includeAdditionalData": true
+    }
+  }
+}

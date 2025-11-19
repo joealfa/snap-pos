@@ -1,0 +1,9 @@
+{
+  "language": {
+    "feature": "en",
+    "binding": "en"
+  },
+  "stepAssemblies": [
+    { "assembly": "SnapPos.API.Tests" }
+  ]
+}

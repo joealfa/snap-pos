@@ -1,0 +1,13 @@
+# Ignore build output
+/dist
+
+# Ignore generated Kiota clients (TypeScript)
+/src/api/v1/
+/src/api/v2/
+
+# Node & lock files
+node_modules
+package-lock.json
+
+# Misc
+*.log
